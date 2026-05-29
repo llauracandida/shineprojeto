@@ -1,0 +1,809 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Shine ✨</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+
+    background:
+    linear-gradient(
+    180deg,
+    #ff7ac6,
+    #8b5cf6,
+    #4f46e5
+    );
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+}
+
+/* CELULAR */
+
+.phone{
+
+    width:100%;
+
+    max-width:430px;
+
+    height:100vh;
+
+    max-height:900px;
+
+    background:
+    rgba(15,23,42,0.95);
+
+    backdrop-filter:blur(20px);
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+/* PÁGINAS */
+
+.page{
+
+    display:none;
+
+    width:100%;
+
+    height:100%;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+}
+
+.active{
+
+    display:block;
+
+}
+
+/* LOGO */
+
+.logo{
+
+    text-align:center;
+
+    margin-top:80px;
+
+    margin-bottom:50px;
+
+}
+
+.logo h1{
+
+    font-size:60px;
+
+    color:white;
+
+    text-shadow:
+    0 0 25px #ff8ad8;
+
+}
+
+.logo p{
+
+    color:#ffe4f4;
+
+    margin-top:10px;
+
+}
+
+/* CARD */
+
+.card{
+
+    background:
+    rgba(255,255,255,0.10);
+
+    backdrop-filter:blur(20px);
+
+    padding:22px;
+
+    border-radius:30px;
+
+    margin-bottom:20px;
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:18px;
+
+    background:
+    rgba(255,255,255,0.12);
+
+    color:white;
+
+    margin-bottom:15px;
+
+}
+
+textarea{
+
+    height:120px;
+
+    resize:none;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#ffe4f4;
+
+}
+
+/* BOTÕES */
+
+button{
+
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff5db1,
+    #c084fc,
+    #60a5fa
+    );
+
+    color:white;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 0 25px rgba(255,93,177,0.4);
+
+}
+
+/* LINKS */
+
+.link{
+
+    text-align:center;
+
+    margin-top:18px;
+
+    color:#ffe4f4;
+
+    cursor:pointer;
+
+}
+
+/* MENU */
+
+.menu{
+
+    position:fixed;
+
+    bottom:0;
+
+    width:100%;
+
+    max-width:430px;
+
+    display:none;
+
+    justify-content:space-around;
+
+    padding:18px;
+
+    background:
+    rgba(17,24,39,0.95);
+
+    backdrop-filter:blur(20px);
+
+}
+
+.menu button{
+
+    width:auto;
+
+    background:none;
+
+    box-shadow:none;
+
+}
+
+/* POSTS */
+
+.post{
+
+    background:
+    rgba(255,255,255,0.08);
+
+    padding:20px;
+
+    border-radius:25px;
+
+    margin-bottom:20px;
+
+}
+
+.user{
+
+    color:#ffd4f1;
+
+    margin-bottom:10px;
+
+    font-weight:bold;
+
+}
+
+.emotion{
+
+    margin-top:15px;
+
+    display:inline-block;
+
+    padding:10px 15px;
+
+    border-radius:20px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff8ad8,
+    #a855f7
+    );
+
+}
+
+/* PERFIL */
+
+.profile{
+
+    text-align:center;
+
+    margin-top:40px;
+
+}
+
+.avatar{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    margin:auto;
+
+    margin-bottom:20px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff5db1,
+    #8b5cf6,
+    #60a5fa
+    );
+
+}
+
+/* IA */
+
+.aiResponse{
+
+    margin-top:15px;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    background:
+    rgba(255,255,255,0.10);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- LOGIN -->
+
+<div class="page active" id="loginPage">
+
+<div class="logo">
+
+<h1>Shine ✨</h1>
+
+<p>
+Compartilhe sentimentos do seu dia
+</p>
+
+</div>
+
+<div class="card">
+
+<input
+id="loginUser"
+placeholder="Usuário"
+>
+
+<input
+id="loginPass"
+type="password"
+placeholder="Senha"
+>
+
+<button onclick="login()">
+Entrar
+</button>
+
+<div
+class="link"
+onclick="openPage('registerPage')"
+>
+
+Criar Conta
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CADASTRO -->
+
+<div class="page" id="registerPage">
+
+<div class="logo">
+
+<h1>Shine ✨</h1>
+
+<p>
+Crie sua conta
+</p>
+
+</div>
+
+<div class="card">
+
+<input
+id="registerUser"
+placeholder="Novo usuário"
+>
+
+<input
+id="registerPass"
+type="password"
+placeholder="Senha"
+>
+
+<button onclick="register()">
+Criar Conta
+</button>
+
+<div
+class="link"
+onclick="openPage('loginPage')"
+>
+
+Voltar
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FEED -->
+
+<div class="page" id="feedPage">
+
+<div id="feed"></div>
+
+</div>
+
+<!-- CRIAR POST -->
+
+<div class="page" id="createPage">
+
+<div class="card">
+
+<h2>Criar Post ✨</h2>
+
+<br>
+
+<textarea
+id="postText"
+placeholder="Compartilhe algo do seu dia..."
+></textarea>
+
+<select id="emotion">
+
+<option>😊 Feliz</option>
+
+<option>💭 Pensativa</option>
+
+<option>🌧️ Triste</option>
+
+<option>✨ Inspirada</option>
+
+<option>❤️ Apaixonada</option>
+
+</select>
+
+<button onclick="createPost()">
+Publicar
+</button>
+
+</div>
+
+</div>
+
+<!-- PERFIL -->
+
+<div class="page" id="profilePage">
+
+<div class="profile">
+
+<div class="avatar"></div>
+
+<h2>@laura</h2>
+
+<p>
+✨ Compartilhando sentimentos
+</p>
+
+</div>
+
+<div class="card">
+
+<p>
+Posts hoje: 4
+</p>
+
+<br>
+
+<p>
+Sentimento favorito: 😊 Feliz
+</p>
+
+</div>
+
+</div>
+
+<!-- IA -->
+
+<div class="page" id="aiPage">
+
+<div class="card">
+
+<h2>Shine AI ✨</h2>
+
+<br>
+
+<textarea
+id="aiInput"
+placeholder="Converse com a IA..."
+></textarea>
+
+<button onclick="sendAI()">
+Enviar
+</button>
+
+<div
+class="aiResponse"
+id="aiResponse"
+>
+
+Olá ✨ Como você está hoje?
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MENU -->
+
+<div class="menu">
+
+<button onclick="openPage('feedPage')">
+Feed
+</button>
+
+<button onclick="openPage('createPage')">
+Post
+</button>
+
+<button onclick="openPage('aiPage')">
+IA
+</button>
+
+<button onclick="openPage('profilePage')">
+Perfil
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const API = 'http://localhost:3000';
+
+// ABRIR PÁGINAS
+
+function openPage(pageId){
+
+document
+.querySelectorAll('.page')
+
+.forEach(page=>{
+
+page.classList.remove('active');
+
+});
+
+document
+.getElementById(pageId)
+
+.classList.add('active');
+
+}
+
+// LOGIN
+
+function login(){
+
+fetch(API + '/login',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+username:
+document.getElementById('loginUser').value,
+
+password:
+document.getElementById('loginPass').value
+
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+if(data.success){
+
+// ABRE FEED
+
+openPage('feedPage');
+
+// MOSTRA MENU
+
+document.querySelector('.menu').style.display='flex';
+
+// CARREGA POSTS
+
+loadPosts();
+
+}
+
+alert(data.message);
+
+});
+
+}
+
+// CADASTRO
+
+function register(){
+
+fetch(API + '/register',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+username:
+document.getElementById('registerUser').value,
+
+password:
+document.getElementById('registerPass').value
+
+})
+
+})
+
+.then(res=>res.text())
+
+.then(data=>{
+
+alert(data);
+
+openPage('loginPage');
+
+});
+
+}
+
+// CRIAR POST
+
+function createPost(){
+
+fetch(API + '/create-post',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+
+text:
+document.getElementById('postText').value,
+
+emotion:
+document.getElementById('emotion').value
+
+})
+
+})
+
+.then(res=>res.text())
+
+.then(data=>{
+
+alert(data);
+
+document.getElementById(
+'postText'
+).value='';
+
+// VOLTA AO FEED
+
+openPage('feedPage');
+
+// RECARREGA POSTS
+
+loadPosts();
+
+});
+
+}
+
+// FEED
+
+function loadPosts(){
+
+fetch(API + '/posts')
+
+.then(res=>res.json())
+
+.then(data=>{
+
+const feed =
+document.getElementById('feed');
+
+feed.innerHTML='';
+
+data.forEach(post=>{
+
+feed.innerHTML += `
+
+<div class="post">
+
+<div class="user">
+@shine_user
+</div>
+
+<p>
+
+${post.text}
+
+</p>
+
+<div class="emotion">
+
+${post.emotion}
+
+</div>
+
+</div>
+
+`;
+
+});
+
+});
+
+}
+
+// IA
+
+function sendAI(){
+
+const text =
+document.getElementById('aiInput').value;
+
+document.getElementById(
+'aiResponse'
+).innerHTML = `
+
+✨ Você disse:
+
+"${text}"
+
+Continue compartilhando seus sentimentos 💭
+
+`;
+
+}
+
+</script>
+
+</body>
+
+</html>
+
